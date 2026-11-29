@@ -37,8 +37,19 @@ export default function Dashboard() {
   const [error, setError] = useState('');
   const [spin, setSpin] = useState(false);
   const [lastUpdate, setLastUpdate] = useState(0);
+  const [refreshMs, setRefreshMs] = useState(2500);
   const timer = useRef<number | null>(null);
   const nav = useNavigate();
+
+  useEffect(() => {
+    api
+      .get<{ settings: Record<string, unknown> }>('/settings')
+      .then((r) => {
+        const v = Number(r.settings.refreshInterval);
+        if (Number.isFinite(v) && v >= 1000) setRefreshMs(Math.min(10000, v));
+      })
+      .catch(() => undefined);
+  }, []);
 
   const load = async (manual = false) => {
     if (manual) setSpin(true);
@@ -56,11 +67,12 @@ export default function Dashboard() {
 
   useEffect(() => {
     load();
-    timer.current = window.setInterval(() => load(), 2500);
+    timer.current = window.setInterval(() => load(), refreshMs);
     return () => {
       if (timer.current) window.clearInterval(timer.current);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refreshMs]);
 
   const trendOption = useMemo<EChartsOption>(() => {
     const trend = data?.trend || [];

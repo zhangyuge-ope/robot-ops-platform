@@ -1550,7 +1550,7 @@ table.table {
   white-space: nowrap;
 }
 
-.detail-stat span {
+.detail-stat > span {
   display: block;
   font-size: 11px;
   color: var(--dim);
@@ -1561,6 +1561,7 @@ table.table {
   font-family: var(--mono);
   font-size: 18px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .detail-grid {

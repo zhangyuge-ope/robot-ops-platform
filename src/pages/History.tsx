@@ -253,7 +253,7 @@ export default function History() {
                         {Number(p.v).toFixed(metricDef?.decimals ?? 2)}
                       </td>
                       <td className="mono dim" style={{ textAlign: 'right', fontSize: 11 }}>
-                        {Number(p.lo).toFixed(1)} ~ {Number(p.hi).toFixed(1)}
+                        {Number(p.lo).toFixed(metricDef?.decimals ?? 2)} ~ {Number(p.hi).toFixed(metricDef?.decimals ?? 2)}
                       </td>
                     </tr>
                   ))}

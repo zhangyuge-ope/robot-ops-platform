@@ -4,7 +4,7 @@ import { BellRing, CheckCheck, CircleAlert, RefreshCw, Search, ShieldCheck } fro
 import { useToast } from '../components/Toast';
 import { api } from '../lib/api';
 import type { Alarm, RobotItem } from '../types';
-import { fmtDateTime, relTime } from '../lib/format';
+import { fmtDateTime, fmtDuration } from '../lib/format';
 
 const LEVELS = [
   { value: '', label: '全部级别' },
@@ -162,8 +162,8 @@ export default function Alarms() {
                 <th style={{ width: 74 }}>级别</th>
                 <th>告警内容</th>
                 <th style={{ width: 128 }}>机器人</th>
-                <th style={{ width: 118 }}>开始时间</th>
-                <th style={{ width: 92 }}>持续</th>
+                <th style={{ width: 138 }}>开始时间</th>
+                <th style={{ width: 104 }}>持续</th>
                 <th style={{ width: 92 }}>状态</th>
                 <th style={{ width: 150, textAlign: 'right' }}>操作</th>
               </tr>
@@ -188,15 +188,18 @@ export default function Alarms() {
                       {a.robotCode}
                     </button>
                   </td>
-                  <td className="mono dim" style={{ fontSize: 11.5 }}>
+                  <td className="mono dim" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
                     {fmtDateTime(a.started_at).slice(5)}
                   </td>
-                  <td className="mono muted" style={{ fontSize: 11.5 }}>
-                    {relTime(a.started_at)}
+                  <td className="mono muted" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
+                    {fmtDuration((a.resolved_at ?? Date.now()) - a.started_at)}
                   </td>
                   <td>
-                    <span className={`badge ${a.status === 'active' ? 'red' : a.status === 'acked' ? 'amber' : 'green'}`}>
-                      {a.status === 'active' ? '未处理' : a.status === 'acked' ? `已确认 · ${a.acked_by || ''}` : '已恢复'}
+                    <span
+                      className={`badge ${a.status === 'active' ? 'red' : a.status === 'acked' ? 'amber' : 'green'}`}
+                      title={a.status === 'acked' ? `确认人：${a.acked_by || '—'}` : a.status === 'resolved' ? `处理人：${a.resolved_by || '—'}` : '待处理'}
+                    >
+                      {a.status === 'active' ? '未处理' : a.status === 'acked' ? '已确认' : '已恢复'}
                     </span>
                   </td>
                   <td>

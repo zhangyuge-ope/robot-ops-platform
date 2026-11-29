@@ -10,7 +10,6 @@ interface SettingsState {
   siteName: string;
   refreshInterval: number;
   simulate: boolean;
-  autoResolveMinutes: number;
 }
 
 export default function Settings() {
@@ -18,7 +17,6 @@ export default function Settings() {
     siteName: '机器人在线管理平台',
     refreshInterval: 2000,
     simulate: true,
-    autoResolveMinutes: 10,
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -127,18 +125,6 @@ export default function Settings() {
                   disabled={loading}
                 />
                 <div className="hint">建议 2000；仅供前端轮询使用</div>
-              </div>
-              <div className="field">
-                <label>告警自动恢复窗口（分钟）</label>
-                <input
-                  className="input"
-                  type="number"
-                  min={1}
-                  value={settings.autoResolveMinutes}
-                  onChange={(e) => setSettings({ ...settings, autoResolveMinutes: Number(e.target.value) })}
-                  disabled={loading}
-                />
-                <div className="hint">指标回到正常范围后自动标记恢复</div>
               </div>
               <div className="field">
                 <label>模拟数据引擎</label>
