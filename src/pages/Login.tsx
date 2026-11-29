@@ -72,7 +72,7 @@ export default function Login() {
 
         <div className="hero-inner">
           <div className="hero-eyebrow">
-            <Sparkles size={13} /> ROBOT OPERATIONS PLATFORM · V1.0
+            <Sparkles size={13} /> ROBOT OPERATIONS PLATFORM · V{__APP_VERSION__}
           </div>
           <h1 className="hero-title">
             机器人在线
@@ -182,7 +182,7 @@ export default function Login() {
             </div>
           </div>
         </div>
-        <div className="login-copyright">机器人在线管理平台 · 演示环境 · 数据每 2 秒刷新</div>
+        <div className="login-copyright">机器人在线管理平台 v{__APP_VERSION__} · 演示环境 · 数据每 2 秒刷新</div>
       </section>
     </div>
   );

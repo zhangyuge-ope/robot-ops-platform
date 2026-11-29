@@ -1,7 +1,7 @@
 {
   "name": "robot-ops-platform",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "机器人在线管理平台 — 多机型机器人节点状态监控与运维一体化平台",
   "type": "module",
   "engines": {
