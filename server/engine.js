@@ -7,6 +7,7 @@ let nodeCache = new Map(); // nodeId -> node info
 let robotCache = new Map(); // robotId -> robot row
 const values = new Map(); // `${nodeId}:${metricKey}` -> value
 const faults = new Map(); // nodeId -> { metricKey, dir, until }
+const charging = new Map(); // robotId -> 回充目标电量
 const freshness = new Map(); // nodeId -> ts
 const snapshots = []; // 概览趋势快照
 
@@ -238,11 +239,14 @@ function tick() {
       }
     }
 
-    // 机器人电池缓慢变化
+    // 机器人电池：低电量回充至目标值，再缓慢放电
     for (const robot of robotCache.values()) {
       if (robot.source !== 'sim' || robot.status !== 'online') continue;
       let b = robot.battery ?? 100;
-      b += b > 20 ? -rand(0, 0.06) : rand(0, 0.25);
+      if (!charging.has(robot.id) && b <= 24) charging.set(robot.id, rand(82, 99));
+      if (charging.has(robot.id) && b >= charging.get(robot.id)) charging.delete(robot.id);
+      if (charging.has(robot.id)) b += rand(0.35, 0.7);
+      else b -= rand(0.006, 0.018);
       b = clamp(b, 3, 100);
       if (Math.abs(b - robot.battery) > 0.01) {
         db.prepare('UPDATE robots SET battery = ?, updated_at = ?, last_seen = ? WHERE id = ?').run(
