@@ -14,7 +14,7 @@ interface SettingsState {
 
 export default function Settings() {
   const [settings, setSettings] = useState<SettingsState>({
-    siteName: '机器人在线管理平台',
+    siteName: 'AI在线管理平台',
     refreshInterval: 2000,
     simulate: true,
   });

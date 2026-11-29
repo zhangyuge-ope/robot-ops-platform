@@ -427,7 +427,7 @@ export function seedAll({ reset = false } = {}) {
   if (!getSetting('authSecret')) setSetting('authSecret', crypto.randomBytes(32).toString('hex'));
 
   const defaults = {
-    siteName: getSetting('siteName') || '机器人在线管理平台',
+    siteName: getSetting('siteName') || 'AI在线管理平台',
     refreshInterval: 2000,
     simulate: true,
   };

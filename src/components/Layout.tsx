@@ -45,7 +45,7 @@ function pageMeta(pathname: string): { title: string; sub: string } {
   if (pathname.startsWith('/reports')) return { title: '运行报表', sub: 'Reports' };
   if (pathname.startsWith('/settings')) return { title: '系统设置', sub: 'Settings & Audit' };
   if (pathname.startsWith('/users')) return { title: '账号管理', sub: 'Accounts & Roles' };
-  return { title: '机器人在线管理平台', sub: '' };
+  return { title: 'AI在线管理平台', sub: '' };
 }
 
 export default function Layout() {
@@ -55,7 +55,7 @@ export default function Layout() {
   const meta = pageMeta(location.pathname);
   const [clock, setClock] = useState(Date.now());
   const [alarmCount, setAlarmCount] = useState(0);
-  const [siteName, setSiteName] = useState('机器人在线管理平台');
+  const [siteName, setSiteName] = useState('AI在线管理平台');
   const [simulate, setSimulate] = useState(true);
   const [onlineCount, setOnlineCount] = useState(0);
 
@@ -116,7 +116,7 @@ export default function Layout() {
           </div>
           <div className="brand-text">
             <div className="brand-title">{siteName}</div>
-            <div className="brand-sub">Robot Ops Center</div>
+            <div className="brand-sub">AI OPS CENTER</div>
           </div>
         </div>
 

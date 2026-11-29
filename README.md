@@ -1,4 +1,4 @@
-# 机器人在线管理平台 · Robot Operations Platform
+# AI在线管理平台 · AI Operations Platform
 
 [中文](#chinese) | [English](#english) | [日本語](#japanese)
 

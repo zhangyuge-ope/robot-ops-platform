@@ -849,7 +849,7 @@ if (fs.existsSync(distDir)) {
 } else {
   app.get('/', (req, res) =>
     res.type('html').send(
-      '<h1>机器人在线管理平台</h1><p>前端尚未构建。开发模式请访问 Vite 服务（默认 http://127.0.0.1:5173），或先执行 <code>npm run build</code>。</p>'
+      '<h1>AI在线管理平台</h1><p>前端尚未构建。开发模式请访问 Vite 服务（默认 http://127.0.0.1:5173），或先执行 <code>npm run build</code>。</p>'
     )
   );
 }
@@ -865,6 +865,6 @@ startEngine();
 startPollers();
 
 app.listen(PORT, () => {
-  console.log(`[server] 机器人在线管理平台 API 已启动: http://127.0.0.1:${PORT}`);
+  console.log(`[server] AI在线管理平台 API 已启动: http://127.0.0.1:${PORT}`);
   if (fs.existsSync(distDir)) console.log(`[server] 前端静态文件: http://127.0.0.1:${PORT}`);
 });
