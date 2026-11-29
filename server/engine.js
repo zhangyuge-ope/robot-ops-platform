@@ -158,8 +158,8 @@ function initValues() {
 }
 
 function injectFault(force = false) {
-  // 每 tick 约 3% 概率注入一次故障，持续 30~70 秒，用于演示告警闭环
-  if (!force && Math.random() > 0.03) return;
+  // 每 tick 约 1.2% 概率注入一次故障，持续 40~80 秒，用于演示告警闭环
+  if (!force && Math.random() > 0.012) return;
   const candidates = [...nodeCache.values()].filter(
     (n) => n.robotStatus === 'online' && n.metrics.some((d) => d.alarmHigh != null || d.alarmLow != null)
   );
@@ -170,7 +170,7 @@ function injectFault(force = false) {
   faults.set(node.id, {
     metricKey: def.key,
     dir: def.alarmHigh != null && (def.alarmLow == null || Math.random() < 0.8) ? 1 : -1,
-    until: now() + rand(30_000, 70_000),
+    until: now() + rand(40_000, 80_000),
   });
 }
 
@@ -204,7 +204,7 @@ function stepValues(node) {
     const activeFault = faults.get(node.id);
     if (activeFault && activeFault.metricKey === def.key) {
       const target = activeFault.dir > 0 ? (def.alarmHigh ?? nh * 1.15) * 1.06 : (def.alarmLow ?? nl * 0.8) * 0.9;
-      v += (target - v) * 0.08;
+      v += (target - v) * 0.15;
     }
 
     v = clamp(v, def.min, def.max);
