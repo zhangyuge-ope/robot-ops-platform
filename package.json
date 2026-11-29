@@ -1,0 +1,35 @@
+{
+  "name": "robot-ops-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "机器人在线管理平台 — 多机型机器人节点状态监控与运维一体化平台",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node --watch server/index.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "node server/index.js",
+    "seed": "node server/seed.js --reset"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "express": "^4.21.2",
+    "lucide-react": "^0.545.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
