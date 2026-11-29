@@ -1,16 +1,12 @@
 import { spawn } from 'node:child_process';
 import process from 'node:process';
 
-const isWin = process.platform === 'win32';
-const npm = isWin ? 'npm.cmd' : 'npm';
-
 const procs = [];
 
 function run(label, cmd, args, env = {}) {
   const child = spawn(cmd, args, {
     stdio: 'inherit',
     env: { ...process.env, ...env },
-    shell: isWin && cmd === npm,
   });
   child.on('exit', (code) => {
     if (code && code !== 0) console.log(`[dev] ${label} 退出，code=${code}`);
@@ -41,4 +37,4 @@ console.log('[dev] 启动后端 API  http://127.0.0.1:3010');
 run('api', process.execPath, ['server/index.js'], { PORT: '3010' });
 
 console.log('[dev] 启动前端 Vite  http://127.0.0.1:5173');
-run('web', npm, ['run', 'dev:web']);
+run('web', process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5173']);
