@@ -141,10 +141,14 @@ export default function Settings() {
             </div>
 
             <div className="row">
-              <button className="btn btn-primary" onClick={save} disabled={saving}>
+              <button className="btn btn-primary" onClick={save} disabled={saving || user?.role !== 'admin'}>
                 <Save size={15} /> {saving ? '保存中…' : '保存设置'}
               </button>
-              <span className="tiny dim">停止模拟后，示例机器人将保持最后状态不再变化。</span>
+              <span className="tiny dim">
+                {user?.role === 'admin'
+                  ? '停止模拟后，示例机器人将保持最后状态不再变化。'
+                  : '平台设置仅管理员可修改。'}
+              </span>
             </div>
           </div>
         </div>

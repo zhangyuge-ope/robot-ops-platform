@@ -121,6 +121,21 @@ export interface OverviewResponse {
   updatedAt: number;
 }
 
+export interface UserItem {
+  id: number;
+  username: string;
+  displayName: string;
+  role: 'admin' | 'operator' | 'viewer' | string;
+  roleLabel: string;
+  createdAt: number;
+}
+
+export interface UserListResponse {
+  items: UserItem[];
+  roles: { value: string; label: string }[];
+  currentUser: string;
+}
+
 export interface DataSource {
   id: string;
   name: string;

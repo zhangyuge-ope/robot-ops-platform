@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { db, now, uid, allSettings, setSetting, getSetting, logAudit, ROOT } from './db.js';
-import { login, requireAuth, changePassword, issueToken } from './auth.js';
+import { login, requireAuth, changePassword, issueToken, hashPassword } from './auth.js';
 import {
   startEngine,
   refreshCache,
@@ -113,6 +113,16 @@ app.use('/api', (req, res, next) => {
   return requireAuth(req, res, next);
 });
 
+// 只读账号只能查询，不能做任何写操作；修改自己密码除外
+app.use('/api', (req, res, next) => {
+  if (req.method === 'GET' || req.method === 'HEAD') return next();
+  if (req.path === '/auth/password') return next();
+  if (req.user?.role === 'viewer') {
+    return res.status(403).json({ error: '只读观察员不能执行写操作，请联系管理员' });
+  }
+  next();
+});
+
 app.get('/api/health', (req, res) => res.json({ ok: true, uptime: process.uptime(), version: '0.1.0' }));
 
 app.post('/api/auth/login', (req, res) => {
@@ -130,6 +140,99 @@ app.post('/api/auth/password', (req, res) => {
   const result = changePassword(req.user.username, oldPassword, newPassword);
   if (!result.ok) return res.status(400).json({ error: result.error });
   res.json({ ok: true, token: issueToken(req.user.username) });
+});
+
+/** ------------------------- 账号管理（仅管理员） ------------------------- */
+
+const ROLES = {
+  admin: '管理员',
+  operator: '运维人员',
+  viewer: '只读观察员',
+};
+const USERNAME_RE = /^[a-zA-Z0-9_.-]{3,32}$/;
+
+function requireAdmin(req, res, next) {
+  if (req.user?.role !== 'admin') return res.status(403).json({ error: '需要管理员权限' });
+  next();
+}
+
+function userView(u) {
+  return {
+    id: u.id,
+    username: u.username,
+    displayName: u.display_name,
+    role: u.role,
+    roleLabel: ROLES[u.role] || u.role,
+    createdAt: u.created_at,
+  };
+}
+
+const adminCount = () => db.prepare("SELECT COUNT(*) AS c FROM users WHERE role = 'admin'").get().c;
+
+app.get('/api/users', requireAdmin, (req, res) => {
+  const rows = db.prepare('SELECT * FROM users ORDER BY created_at ASC').all();
+  res.json({
+    items: rows.map(userView),
+    roles: Object.entries(ROLES).map(([value, label]) => ({ value, label })),
+    currentUser: req.user.username,
+  });
+});
+
+app.post('/api/users', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const username = String(b.username || '').trim();
+  const displayName = String(b.displayName || '').trim() || username;
+  const password = String(b.password || '');
+  const role = String(b.role || 'operator');
+  if (!USERNAME_RE.test(username)) return res.status(400).json({ error: '账号需为 3~32 位字母、数字、下划线、点或短横线' });
+  if (password.length < 6) return res.status(400).json({ error: '密码至少 6 位' });
+  if (!ROLES[role]) return res.status(400).json({ error: '角色不合法' });
+  if (db.prepare('SELECT 1 FROM users WHERE username = ?').get(username)) {
+    return res.status(400).json({ error: '账号已存在' });
+  }
+  db.prepare(
+    'INSERT INTO users (username, display_name, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?)'
+  ).run(username, displayName, hashPassword(password), role, now());
+  logAudit(req.user.username, '新建账号', username, `角色 ${ROLES[role]}`);
+  res.json(userView(db.prepare('SELECT * FROM users WHERE username = ?').get(username)));
+});
+
+app.put('/api/users/:id', requireAdmin, (req, res) => {
+  const u = db.prepare('SELECT * FROM users WHERE id = ?').get(Number(req.params.id));
+  if (!u) return res.status(404).json({ error: '账号不存在' });
+  const b = req.body || {};
+  const role = String(b.role ?? u.role);
+  const displayName = String(b.displayName ?? u.display_name).trim() || u.username;
+  if (!ROLES[role]) return res.status(400).json({ error: '角色不合法' });
+  if (u.username === req.user.username && role !== 'admin') {
+    return res.status(400).json({ error: '不能修改自己的管理员角色' });
+  }
+  if (u.role === 'admin' && role !== 'admin' && adminCount() <= 1) {
+    return res.status(400).json({ error: '至少保留一个管理员账号' });
+  }
+  db.prepare('UPDATE users SET display_name = ?, role = ? WHERE id = ?').run(displayName, role, u.id);
+  logAudit(req.user.username, '修改账号', u.username, `${u.display_name} / ${ROLES[u.role]} → ${displayName} / ${ROLES[role]}`);
+  res.json(userView(db.prepare('SELECT * FROM users WHERE id = ?').get(u.id)));
+});
+
+app.post('/api/users/:id/password', requireAdmin, (req, res) => {
+  const u = db.prepare('SELECT * FROM users WHERE id = ?').get(Number(req.params.id));
+  if (!u) return res.status(404).json({ error: '账号不存在' });
+  const password = String(req.body?.password || '');
+  if (password.length < 6) return res.status(400).json({ error: '密码至少 6 位' });
+  db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(password), u.id);
+  logAudit(req.user.username, '重置密码', u.username, '');
+  res.json({ ok: true });
+});
+
+app.delete('/api/users/:id', requireAdmin, (req, res) => {
+  const u = db.prepare('SELECT * FROM users WHERE id = ?').get(Number(req.params.id));
+  if (!u) return res.status(404).json({ error: '账号不存在' });
+  if (u.username === req.user.username) return res.status(400).json({ error: '不能删除当前登录账号' });
+  if (u.role === 'admin' && adminCount() <= 1) return res.status(400).json({ error: '至少保留一个管理员账号' });
+  db.prepare('DELETE FROM users WHERE id = ?').run(u.id);
+  logAudit(req.user.username, '删除账号', u.username, '');
+  res.json({ ok: true });
 });
 
 /** ------------------------- 总览 ------------------------- */
@@ -720,7 +823,7 @@ app.get('/api/settings', (req, res) => {
   res.json({ settings: s });
 });
 
-app.put('/api/settings', (req, res) => {
+app.put('/api/settings', requireAdmin, (req, res) => {
   const allowed = ['siteName', 'refreshInterval', 'simulate'];
   for (const key of allowed) {
     if (key in (req.body || {})) setSetting(key, req.body[key]);

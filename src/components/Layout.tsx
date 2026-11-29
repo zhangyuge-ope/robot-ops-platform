@@ -12,6 +12,7 @@ import {
   LogOut,
   PlugZap,
   Settings,
+  Users,
 } from 'lucide-react';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -28,7 +29,10 @@ const NAV = [
     { to: '/history', label: '历史曲线', icon: LineChart },
     { to: '/reports', label: '运行报表', icon: FileText },
   ] },
-  { group: '系统', items: [{ to: '/settings', label: '系统设置', icon: Settings }] },
+  { group: '系统', items: [
+    { to: '/users', label: '账号管理', icon: Users, adminOnly: true },
+    { to: '/settings', label: '系统设置', icon: Settings },
+  ] },
 ];
 
 function pageMeta(pathname: string): { title: string; sub: string } {
@@ -40,6 +44,7 @@ function pageMeta(pathname: string): { title: string; sub: string } {
   if (pathname.startsWith('/history')) return { title: '历史曲线', sub: 'History & Trends' };
   if (pathname.startsWith('/reports')) return { title: '运行报表', sub: 'Reports' };
   if (pathname.startsWith('/settings')) return { title: '系统设置', sub: 'Settings & Audit' };
+  if (pathname.startsWith('/users')) return { title: '账号管理', sub: 'Accounts & Roles' };
   return { title: '机器人在线管理平台', sub: '' };
 }
 
@@ -119,7 +124,9 @@ export default function Layout() {
           {NAV.map((g) => (
             <div key={g.group}>
               <div className="nav-group">{g.group}</div>
-              {g.items.map((item) => {
+              {g.items
+                .filter((item) => !('adminOnly' in item) || !item.adminOnly || user?.role === 'admin')
+                .map((item) => {
                 const Icon = item.icon;
                 return (
                   <NavLink
@@ -147,7 +154,9 @@ export default function Layout() {
             <div className="avatar">{(user?.displayName || user?.username || 'A').slice(0, 1)}</div>
             <div className="grow u-text">
               <div style={{ fontSize: 12.5, color: '#d7e8fa' }}>{user?.displayName || user?.username}</div>
-              <div style={{ fontSize: 10.5, color: '#4c6480' }}>{user?.role === 'admin' ? '系统管理员' : '运维人员'}</div>
+              <div style={{ fontSize: 10.5, color: '#4c6480' }}>
+                {user?.role === 'admin' ? '系统管理员' : user?.role === 'viewer' ? '只读观察员' : '运维人员'}
+              </div>
             </div>
             <LogOut size={15} color="#57738f" />
           </div>
