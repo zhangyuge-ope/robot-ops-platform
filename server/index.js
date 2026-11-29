@@ -410,7 +410,7 @@ app.get('/api/series', (req, res) => {
   const b = Math.max(10, Number(bucket)) * 1000;
   const rows = db
     .prepare(
-      `SELECT (ts / ?) * ? AS t, AVG(value) AS v, MIN(value) AS lo, MAX(value) AS hi
+      `SELECT CAST(ts / ? AS INTEGER) * ? AS t, AVG(value) AS v, MIN(value) AS lo, MAX(value) AS hi
        FROM readings WHERE node_id = ? AND metric = ? AND ts >= ?
        GROUP BY t ORDER BY t ASC`
     )
@@ -529,7 +529,7 @@ app.get('/api/report', (req, res) => {
       .prepare('SELECT AVG(value) v FROM readings WHERE robot_id = ? AND metric = ? AND ts >= ? AND ts < ?')
       .get(r.id, 'soc', start, end);
     const sampleCount = db
-      .prepare('SELECT COUNT(DISTINCT (ts / 60000)) c FROM readings WHERE robot_id = ? AND ts >= ? AND ts < ?')
+      .prepare('SELECT COUNT(DISTINCT CAST(ts / 60000 AS INTEGER)) c FROM readings WHERE robot_id = ? AND ts >= ? AND ts < ?')
       .get(r.id, start, end).c;
     const nodes = db.prepare('SELECT status FROM nodes WHERE robot_id = ?').all(r.id);
     return {
@@ -721,7 +721,7 @@ app.get('/api/settings', (req, res) => {
 });
 
 app.put('/api/settings', (req, res) => {
-  const allowed = ['siteName', 'refreshInterval', 'simulate', 'autoResolveMinutes'];
+  const allowed = ['siteName', 'refreshInterval', 'simulate'];
   for (const key of allowed) {
     if (key in (req.body || {})) setSetting(key, req.body[key]);
   }

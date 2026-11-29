@@ -43,12 +43,12 @@ export const ROBOT_SEEDS = [
         m('rpm', '转速', 'rpm', 0, 3000, 300, 2200, 0, 2800, 0),
       ]),
       NODE('lidar', '激光雷达', 'sensor', [
-        m('fps', '扫描频率', 'Hz', 0, 30, 15, 22, 5, 28, 1),
+        m('fps', '扫描频率', 'Hz', 0, 30, 15, null, 5, null, 1),
         m('block', '点云遮挡率', '%', 0, 100, 0, 15, null, 60, 1),
         m('ping', '通信延迟', 'ms', 0, 200, 2, 25, null, 120, 1),
       ]),
       NODE('battery', '电池组', 'power', [
-        m('soc', '剩余电量', '%', 0, 100, 30, 100, 10, 100, 1),
+        m('soc', '剩余电量', '%', 0, 100, 30, null, 10, null, 1),
         m('voltage', '组端电压', 'V', 40, 60, 47, 54, 42, 58, 2),
         m('temp', '电池温度', '℃', -20, 80, 22, 42, -5, 55, 1),
         m('current', '放电电流', 'A', 0, 60, 3, 28, 0, 45, 2),
@@ -59,7 +59,7 @@ export const ROBOT_SEEDS = [
         m('cpu', 'CPU 负载', '%', 0, 100, 10, 62, null, 92, 1),
       ]),
       NODE('comm', '无线通信模块', 'comm', [
-        m('rssi', '信号强度', 'dBm', -100, 0, -68, -42, -88, -30, 1),
+        m('rssi', '信号强度', 'dBm', -100, 0, -68, null, -88, null, 1),
         m('loss', '丢包率', '%', 0, 100, 0, 1.5, null, 8, 2),
       ]),
       NODE('safety', '安全触边', 'sensor', [
@@ -108,9 +108,9 @@ export const ROBOT_SEEDS = [
         CURRENT('current', '运行电流', 0.4, 2.2, 0, 4),
       ]),
       NODE('gimbal', '云台相机', 'vision', [
-        m('fps', '视频帧率', 'fps', 0, 60, 24, 30, 10, 55, 0),
+        m('fps', '视频帧率', 'fps', 0, 60, 24, null, 10, null, 0),
         m('pitch', '俯仰角', '°', -90, 90, -35, 35, -80, 80, 0),
-        m('sharp', '图像清晰度', '分', 0, 100, 70, 95, 30, 100, 1),
+        m('sharp', '图像清晰度', '分', 0, 100, 70, null, 30, null, 1),
       ]),
       NODE('ir', '红外测温', 'sensor', [
         m('hot', '最高温点', '℃', -20, 200, 22, 55, null, 78, 1),
@@ -121,11 +121,11 @@ export const ROBOT_SEEDS = [
         m('o2', '氧含量', '%', 0, 30, 20.5, 21.5, 19.5, 23.5, 2),
       ]),
       NODE('battery', '电池组', 'power', [
-        m('soc', '剩余电量', '%', 0, 100, 30, 100, 10, 100, 1),
+        m('soc', '剩余电量', '%', 0, 100, 30, null, 10, null, 1),
         m('temp', '电池温度', '℃', -20, 80, 20, 40, -5, 55, 1),
       ]),
       NODE('comm', '无线通信模块', 'comm', [
-        m('rssi', '信号强度', 'dBm', -100, 0, -70, -45, -90, -30, 1),
+        m('rssi', '信号强度', 'dBm', -100, 0, -70, null, -90, null, 1),
         m('loss', '丢包率', '%', 0, 100, 0, 2, null, 10, 2),
       ]),
     ],
@@ -161,7 +161,7 @@ export const ROBOT_SEEDS = [
         m('over', '过载次数', '次', 0, 9999, 0, 20, null, 150, 0),
       ]),
       NODE('vision', '视觉相机', 'vision', [
-        m('fps', '帧率', 'fps', 0, 60, 24, 30, 10, 55, 0),
+        m('fps', '帧率', 'fps', 0, 60, 24, null, 10, null, 0),
         m('err', '定位误差', 'mm', 0, 50, 0.1, 1.2, null, 6, 2),
       ]),
     ],
@@ -190,7 +190,7 @@ export const ROBOT_SEEDS = [
     tags: ['展示', '双足'],
     nodes: [
       NODE('head', '头部视觉', 'vision', [
-        m('fps', '深度帧率', 'fps', 0, 60, 20, 30, 8, 55, 0),
+        m('fps', '深度帧率', 'fps', 0, 60, 20, null, 8, null, 0),
         m('err', '深度误差', 'mm', 0, 100, 0.5, 3.5, null, 20, 2),
         m('temp', '模组温度', '℃', 0, 100, 30, 52, null, 72, 1),
       ]),
@@ -203,7 +203,7 @@ export const ROBOT_SEEDS = [
         m('pitch', '俯仰角', '°', -30, 30, -3, 3, -12, 12, 1),
       ]),
       NODE('battery', '电池组', 'power', [
-        m('soc', '剩余电量', '%', 0, 100, 30, 100, 10, 100, 1),
+        m('soc', '剩余电量', '%', 0, 100, 30, null, 10, null, 1),
         m('temp', '电池温度', '℃', -20, 80, 22, 44, -5, 58, 1),
       ]),
       NODE('mainboard', '主控计算单元', 'controller', [
@@ -211,7 +211,7 @@ export const ROBOT_SEEDS = [
         m('temp', '核心温度', '℃', 20, 110, 35, 68, 0, 90, 1),
       ]),
       NODE('comm', '无线通信模块', 'comm', [
-        m('rssi', '信号强度', 'dBm', -100, 0, -65, -40, -88, -30, 1),
+        m('rssi', '信号强度', 'dBm', -100, 0, -65, null, -88, null, 1),
         m('loss', '丢包率', '%', 0, 100, 0, 1.5, null, 8, 2),
       ]),
     ],
@@ -244,15 +244,15 @@ export const ROBOT_SEEDS = [
         CURRENT('current', '驱动电流', 0.4, 3.0, 0, 6),
       ]),
       NODE('battery', '电池组', 'power', [
-        m('soc', '剩余电量', '%', 0, 100, 30, 100, 10, 100, 1),
+        m('soc', '剩余电量', '%', 0, 100, 30, null, 10, null, 1),
         m('temp', '电池温度', '℃', -20, 80, 22, 44, -5, 58, 1),
       ]),
       NODE('comm', '无线通信模块', 'comm', [
-        m('rssi', '信号强度', 'dBm', -100, 0, -70, -45, -90, -30, 1),
+        m('rssi', '信号强度', 'dBm', -100, 0, -70, null, -90, null, 1),
         m('loss', '丢包率', '%', 0, 100, 0, 2, null, 10, 2),
       ]),
       NODE('vision', '作业相机', 'vision', [
-        m('fps', '帧率', 'fps', 0, 60, 22, 30, 10, 55, 0),
+        m('fps', '帧率', 'fps', 0, 60, 22, null, 10, null, 0),
         m('err', '定位误差', 'mm', 0, 50, 0.2, 1.5, null, 8, 2),
       ]),
     ],
@@ -313,11 +313,11 @@ function backfill(robotCode, nodeId, metrics) {
   const start = end - 24 * 60 * 60 * 1000;
   const ins = db.prepare('INSERT INTO readings (robot_id, node_id, metric, value, ts) VALUES (?, ?, ?, ?, ?)');
   let odo = 900 + Math.random() * 900;
-  for (let t = start; t <= end; t += 5 * 60_000) {
+  for (let t = start; t <= end; t += 60_000) {
     for (const metric of metrics) {
       let val;
       if (metric.key === 'odo') {
-        odo += 0.08 + Math.random() * 0.06;
+        odo += 0.02 + Math.random() * 0.02;
         val = odo;
       } else {
         const nl = metric.normalLow ?? metric.min;
@@ -332,38 +332,57 @@ function backfill(robotCode, nodeId, metrics) {
 }
 
 const ALARM_HISTORY = [
-  { level: 'critical', text: '超过告警上限', offsetH: 2 },
-  { level: 'warning', text: '超出正常范围上限', offsetH: 5 },
-  { level: 'warning', text: '低于正常范围下限', offsetH: 9 },
-  { level: 'critical', text: '超过告警上限', offsetH: 14 },
-  { level: 'warning', text: '超出正常范围上限', offsetH: 20 },
-  { level: 'warning', text: '信号强度低于正常范围下限', offsetH: 27 },
-  { level: 'critical', text: '超过告警上限', offsetH: 33 },
-  { level: 'warning', text: '低于正常范围下限', offsetH: 41 },
-  { level: 'warning', text: '超出正常范围上限', offsetH: 52 },
+  { level: 'critical', dir: 'high', offsetH: 2 },
+  { level: 'warning', dir: 'high', offsetH: 5 },
+  { level: 'warning', dir: 'low', offsetH: 9 },
+  { level: 'critical', dir: 'high', offsetH: 14 },
+  { level: 'warning', dir: 'high', offsetH: 20 },
+  { level: 'warning', dir: 'low', offsetH: 27 },
+  { level: 'critical', dir: 'high', offsetH: 33 },
+  { level: 'warning', dir: 'low', offsetH: 41 },
+  { level: 'warning', dir: 'high', offsetH: 52 },
 ];
+
+function boundOf(def, level, dir) {
+  if (level === 'critical') return dir === 'high' ? def.alarmHigh : def.alarmLow;
+  return dir === 'high' ? def.normalHigh : def.normalLow;
+}
 
 /** 生成少量历史告警，让告警中心/报表首屏就有数据 */
 export function seedAlarmHistory() {
   const nodes = db.prepare('SELECT n.*, r.name AS robot_name FROM nodes n JOIN robots r ON r.id = n.robot_id').all();
-  const candidates = [];
+  const pool = [];
   for (const n of nodes) {
-    const defs = JSON.parse(n.metrics || '[]');
-    for (const d of defs) {
-      if (d.alarmHigh != null || d.normalHigh != null) candidates.push({ n, d });
-    }
+    for (const d of JSON.parse(n.metrics || '[]')) pool.push({ n, d });
   }
-  if (!candidates.length) return;
+  if (!pool.length) return;
   const ins = db.prepare(
     `INSERT INTO alarms (id, robot_id, node_id, node_name, metric, metric_label, level, message, value, threshold, status, started_at, acked_at, acked_by, resolved_at, resolved_by)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
   ALARM_HISTORY.forEach((h, i) => {
-    const { n, d } = candidates[(i * 7 + 3) % candidates.length];
+    const usable = pool.filter((p) => {
+      const b = boundOf(p.d, h.level, h.dir);
+      if (b == null) return false;
+      return h.dir === 'high' ? p.d.max > b : b > p.d.min;
+    });
+    if (!usable.length) return;
+    const { n, d } = usable[(i * 7 + 3) % usable.length];
+    const bound = boundOf(d, h.level, h.dir);
+    const headroom = h.dir === 'high' ? d.max - bound : bound - d.min;
+    const raw = h.dir === 'high' ? bound + headroom * (0.25 + Math.random() * 0.3) : bound - headroom * (0.25 + Math.random() * 0.3);
+    const value = Number(raw.toFixed(d.decimals ?? 2));
+    if (value === bound) return;
+    const boundText = Number(bound).toFixed(d.decimals ?? 1);
     const started = now() - h.offsetH * 3600_000;
-    const critical = h.level === 'critical';
-    const threshold = critical ? d.alarmHigh : (d.normalHigh ?? d.alarmLow);
-    const value = critical ? Number((threshold * 1.12).toFixed(2)) : Number((threshold * (h.text.includes('下限') ? 0.82 : 1.06)).toFixed(2));
+    const text =
+      h.level === 'critical'
+        ? h.dir === 'high'
+          ? `超过告警上限 ${boundText}`
+          : `低于告警下限 ${boundText}`
+        : h.dir === 'high'
+          ? `超出正常范围上限 ${boundText}`
+          : `低于正常范围下限 ${boundText}`;
     const resolved = i % 4 !== 0;
     ins.run(
       `a_hist_${i}`,
@@ -373,9 +392,9 @@ export function seedAlarmHistory() {
       d.key,
       d.label,
       h.level,
-      `${n.robot_name} · ${n.name} ${d.label} ${value}${d.unit} ${h.text} ${threshold}${d.unit}`,
+      `${n.robot_name} · ${n.name} ${d.label} ${value}${d.unit} ${text}${d.unit}`,
       value,
-      threshold,
+      bound,
       resolved ? 'resolved' : 'acked',
       started,
       resolved || i % 2 ? started + 90_000 : null,
@@ -411,7 +430,6 @@ export function seedAll({ reset = false } = {}) {
     siteName: getSetting('siteName') || '机器人在线管理平台',
     refreshInterval: 2000,
     simulate: true,
-    autoResolveMinutes: 10,
   };
   for (const [k, v] of Object.entries(defaults)) if (getSetting(k) === null) setSetting(k, v);
 
