@@ -12,6 +12,8 @@
 
 参考《冷库设备全天候智能监测平台软硬件详细方案》的组织方式（感知层 → 平台层 → 应用端）进行设计，把「库房 / 制冷设备」换成「机器人 / 机器人节点」。
 
+**当前版本：v1.0.0**
+
 ### 功能概览
 
 | 模块 | 说明 |
@@ -25,6 +27,7 @@
 | 历史曲线 | 按机器人 → 节点 → 指标查询，多时间范围，CSV 导出 |
 | 运行报表 | 按自然日生成日报，机器人明细、告警摘录，CSV 导出与打印/PDF |
 | 系统设置 | 平台名称、刷新间隔、模拟引擎开关、修改密码、操作日志审计 |
+| 账号管理 | 管理员创建 / 编辑 / 删除登录账号、重置密码；角色分管理员、运维人员、只读观察员，只读账号的写操作会被服务端拒绝 |
 
 ### 技术栈
 
@@ -163,6 +166,7 @@ npm run seed -- --reset   # 重置数据库并重新生成示例数据（会清�
 ### 说明
 
 - 数据保存在本地 `data/platform.db`，删除该目录即可恢复出厂状态；
+- 登录页不开放注册，账号由管理员在「账号管理」中创建，可分配管理员 / 运维人员 / 只读观察员；
 - 生产部署建议置于反向代理之后并启用 HTTPS，同时修改默认密码；
 - 远程控制类指令尚未实现，当前版本只做状态监控与告警闭环。
 
@@ -175,6 +179,8 @@ npm run seed -- --reset   # 重置数据库并重新生成示例数据（会清�
 A node-level monitoring and operations platform for mixed-model robot fleets. After signing in, you can inspect whole-robot and per-node status (controller, drive motor, joint, sensor, vision, power, communication, actuator), historical curves, and the full alarm lifecycle — and connect a **real robot API** from the UI to replace simulated data.
 
 The structure follows a cold-storage monitoring hardware/software proposal (sensing layer → platform layer → application layer), replacing warehouses and refrigeration equipment with robots and robot nodes.
+
+**Current version: v1.0.0**
 
 ### Features
 
@@ -189,6 +195,7 @@ The structure follows a cold-storage monitoring hardware/software proposal (sens
 | History | Robot → node → metric selection, multiple time ranges, CSV export |
 | Reports | Daily report with per-robot details and alarm excerpts, CSV export, print / PDF |
 | Settings | Site name, refresh interval, simulator switch, password change, audit log |
+| Accounts | Admins create, edit and delete sign-in accounts and reset passwords; roles are admin, operator and viewer, and the server rejects write operations from viewer accounts |
 
 ### Tech stack
 
@@ -327,6 +334,7 @@ Environment variables:
 ### Notes
 
 - Data lives in `data/platform.db`; delete that folder to start from scratch.
+- There is no public sign-up: an administrator creates accounts under **Accounts** and assigns admin, operator or viewer.
 - For production, put the app behind a reverse proxy with HTTPS and change the default password.
 - Remote control commands are not implemented; this version focuses on monitoring and alarm handling.
 
@@ -339,6 +347,8 @@ Environment variables:
 複数機種のロボット群を対象とした、ノード単位の監視・運用プラットフォームです。ログイン後、ロボット本体と内部ノード（コントローラ／駆動モータ／関節／センサ／視覚／電源／通信／アクチュエータ）のリアルタイム状態、履歴カーブ、アラートのクローズドループを確認できます。画面から**実機ロボットの API** を接続し、シミュレーションデータを置き換えることも可能です。
 
 冷凍倉庫向けの監視システム提案（センシング層 → プラットフォーム層 → アプリケーション層）の構成を参考に、倉庫と冷凍設備をロボットとロボットノードに置き換えて設計しています。
+
+**現在のバージョン：v1.0.0**
 
 ### 機能一覧
 
@@ -353,6 +363,7 @@ Environment variables:
 | 履歴カーブ | ロボット → ノード → 指標の順に選択、複数の期間、CSV 出力 |
 | 運用レポート | 日次レポート（ロボット明細、アラート抜粋）、CSV 出力、印刷／PDF |
 | システム設定 | サイト名、更新間隔、シミュレータのオン／オフ、パスワード変更、操作ログ監査 |
+| アカウント管理 | 管理者がログインアカウントの作成・編集・削除、パスワード再設定を実施。ロールは管理者・運用担当・閲覧のみの 3 種で、閲覧のみアカウントの書き込みはサーバー側で拒否 |
 
 ### 技術スタック
 
@@ -491,6 +502,7 @@ npm run seed -- --reset   # データベースを初期化してサンプルデ�
 ### 補足
 
 - データは `data/platform.db` に保存されます。このフォルダーを削除すると初期状態に戻ります。
+- ログイン画面では登録できません。アカウントは管理者が「アカウント管理」で作成し、管理者・運用担当・閲覧のみのいずれかを割り当てます。
 - 本番運用ではリバースプロキシの背後に置いて HTTPS を有効化し、既定のパスワードを変更してください。
 - 遠隔操作コマンドは未実装です。現バージョンは状態監視とアラート対応に限定しています。
 
